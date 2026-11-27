@@ -1,6 +1,20 @@
 # AAPL Opening Price Backtest
 
-Compare a simple recurrent network, an LSTM, and a previous-observation baseline on a historical series of Apple opening prices. The experiment holds out January 2018 in chronological order and reports mean absolute error in the dataset's price units.
+Compares recurrent networks and a previous-day baseline on a fixed chronological stock-price holdout.
+
+[Run the project](#quick-start) · [Verification](#verification) · [Files](#repository-map)
+
+| | |
+| --- | --- |
+| Stack | TensorFlow · scikit-learn · Python |
+| Entry point | [`compare_models.py`](compare_models.py) |
+| Focus | lstm · recurrent-neural-networks · backtesting · time-series |
+
+## How it works
+
+`Earlier prices → train-only scaling → sliding windows → SimpleRNN and LSTM → January 2018 holdout`
+
+## Quick start
 
 ```sh
 python -m pip install -r requirements.txt
@@ -11,6 +25,18 @@ Use `--baseline-only` for a quick check or `--epochs 1` to exercise both network
 
 Both bundled files use plain CSV text despite the `.xls` extensions. [Apple Stock Price Prediction.ipynb](Apple%20Stock%20Price%20Prediction.ipynb) preserves the original exploration. The runnable experiment uses separate training and test data and does not require saved model artifacts.
 
-## Example result
+## Verification
 
-The previous-trading-day baseline has a **1.484 MAE** on the 20 holdout observations. Run the two recurrent models to compare their results under your training settings.
+The held-out 20 observations give a previous-day MAE of 1.484. Both networks completed a one-epoch smoke run.
+
+## Repository map
+
+| Path | Purpose |
+| --- | --- |
+| [`compare_models.py`](compare_models.py) | Reproducible backtest |
+| [`Apple Stock Price Prediction.ipynb`](Apple%20Stock%20Price%20Prediction.ipynb) | Original exploration |
+| [`AAPL.xls`](AAPL.xls) | CSV-formatted training data |
+
+## Scope
+
+The January 2018 historical sample is short. This experiment describes prediction error under the stated setup.
